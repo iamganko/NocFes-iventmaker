@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VCイベント台本メーカー</title>
 <style>
-:root{--bg:#fff;--fg:#1c1b22;--mut:#6b6a76;--line:#dedbe8;--card:#f5f4fa;--acc:#5b4bdb;--accfg:#fff;--sec:#e9e6ff;--cmd:#fff1cf;--cmdfg:#6e4300;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161d;--fg:#ecebf3;--mut:#9b99a8;--line:#34323f;--card:#211f2a;--acc:#8b7dff;--accfg:#14121f;--sec:#2c2850;--cmd:#3a2d0f;--cmdfg:#ffd88a}}
-:root[data-theme="dark"]{--bg:#17161d;--fg:#ecebf3;--mut:#9b99a8;--line:#34323f;--card:#211f2a;--acc:#8b7dff;--accfg:#14121f;--sec:#2c2850;--cmd:#3a2d0f;--cmdfg:#ffd88a}
+:root{--bg:#ffffff;--fg:#25272d;--mut:#8a8f98;--line:#e7e7ea;--card:#f8f8f9;--acc:#2f3a56;--accfg:#ffffff;--sec:#f1efea;--cmd:#f3f5f9;--cmdfg:#3b4a6b;--g1:#ffffff;--g2:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181d;--fg:#e8e8ea;--mut:#8f939c;--line:#2c2f36;--card:#1d2026;--acc:#c9cfe0;--accfg:#16181d;--sec:#262a33;--cmd:#20252f;--cmdfg:#aeb8d0;--g1:#16181d;--g2:#16181d}}
+:root[data-theme="dark"]{--bg:#16181d;--fg:#e8e8ea;--mut:#8f939c;--line:#2c2f36;--card:#1d2026;--acc:#c9cfe0;--accfg:#16181d;--sec:#262a33;--cmd:#20252f;--cmdfg:#aeb8d0;--g1:#16181d;--g2:#16181d}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:14px}
 body{padding:12px 12px 80px}
@@ -46,7 +46,7 @@ tr[data-t="line"] input[data-f="who"],tr[data-t="line"] textarea[data-f="text"]{
 #mc.on{display:flex}
 .band{background:var(--sec);padding:6px 10px;border-radius:8px;font-weight:700}
 .meta{color:var(--mut)}
-.big{font-size:clamp(22px,4vw,34px);line-height:1.6;white-space:pre-wrap;font-weight:600}
+.big{font-size:clamp(17px,2.2vw,21px);line-height:1.8;white-space:pre-wrap;font-weight:500}
 .act{background:var(--cmd);color:var(--cmdfg);border-radius:10px;padding:10px 12px;line-height:1.7}
 .act code{font-size:16px;font-weight:700}
 .next{color:var(--mut);border-top:1px dashed var(--line);padding-top:8px;white-space:pre-wrap}
@@ -66,6 +66,91 @@ window.FIREBASE_CONFIG={
   appId:"1:169836712989:web:1e661332ed9117a937e2f4"
 };
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== シンプル・エレガント（白基調） ===== */
+body{font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;background:var(--bg);letter-spacing:.02em}
+h1{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:22px;letter-spacing:.08em;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+p.sub{font-size:12px;margin:8px 0 14px}
+button{border-radius:6px;padding:7px 14px;font-weight:500;border:1px solid var(--line);background:var(--bg);box-shadow:none}
+button:hover{background:var(--card)}
+button.pri{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+button.pri:hover{background:var(--acc);opacity:.9}
+.tab.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+input,textarea,select{border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 15%,transparent)}
+.wrap{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+th{background:var(--card);color:var(--mut);font-weight:500;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+tr.sec input{font-size:14px;font-weight:600;color:var(--fg)}
+.badge{background:var(--card);border:1px solid var(--line);color:var(--mut);font-weight:500}
+.chip{border:1px solid var(--line);background:color-mix(in srgb,var(--pc) 14%,var(--bg))}
+.box{border:1px solid var(--line);border-radius:12px}
+.band{border-radius:6px;font-size:14px;letter-spacing:.06em}
+.act{border-radius:8px}
+.nav button{padding:16px;font-size:16px}
+td.ctl button{border-width:1px;box-shadow:none}
+select.snip{margin-top:4px;font-size:12px;color:var(--mut);padding:4px 6px;width:100%}
+tr[data-t="line"] td.ctl{border-left:4px solid var(--pc,transparent)}
+tr[data-t="line"] input[data-f="who"],tr[data-t="line"] textarea[data-f="text"]{background:color-mix(in srgb,var(--pc,var(--bg)) 10%,var(--bg))}
+/* ===== 追加分 ===== */
+.tab{border-bottom:3px solid var(--tc,var(--line))}
+.tab.on{background:color-mix(in srgb,var(--tc,var(--acc)) 20%,var(--bg));color:var(--fg);border-color:var(--tc,var(--acc))}
+td textarea{overflow:hidden;resize:none}
+.chip{gap:4px}
+.chip .x{padding:0 4px;border:0;background:none;box-shadow:none;color:var(--mut);font-size:13px;font-weight:400}
+.mvb{padding:2px 7px;font-size:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);box-shadow:none;font-weight:400}
+.notime .tm{display:none}
+select.pick{margin-top:4px;font-size:12px;color:var(--mut);padding:4px 6px;width:100%}
+.act{white-space:pre-wrap}
+.col{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+/* ===== スマホ：1行を1枚のカードにする ===== */
+@media (max-width:760px){
+  body{padding:10px 10px 80px}
+  h1{font-size:20px}
+  input,textarea,select{font-size:16px;padding:9px 10px}
+  .wrap{overflow:visible;border:0;box-shadow:none;background:transparent}
+  table{min-width:0}
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:8px 10px}
+  tr[data-t="line"]{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;border-left:4px solid var(--pc,var(--line))}
+  tr.sec{background:var(--sec);border-color:transparent}
+  tr[data-t="line"] td:nth-child(1),tr[data-t="line"] td:nth-child(n+4){grid-column:1/-1}
+  .notime tr[data-t="line"] td:nth-child(3){grid-column:1/-1}
+  td{border:0;padding:3px 0;width:100%!important}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--mut);margin:4px 0 2px}
+  tr[data-t="line"] td.ctl{border-left:0!important}
+  td.ctl div{grid-template-columns:repeat(6,1fr)}
+  td.ctl button{padding:9px 0;font-size:14px}
+  tr.sec td{background:transparent}
+  textarea{min-height:60px}
+  .big{font-size:17px}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* ===== MCモード：1画面に収める（全体を小さめに） ===== */
+#mc{gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px calc(8px + env(safe-area-inset-bottom,0px));font-size:13px;height:100dvh;overflow:hidden}
+#mc .bar{margin:0;gap:8px;flex-wrap:nowrap}
+#mc .bar button{padding:10px 18px;font-size:15px;font-weight:700}
+#mc .band{padding:3px 8px;font-size:12px}
+#mc .meta{font-size:12px}
+#mc .big{font-size:clamp(13px,2.4vh,17px);line-height:1.7;font-weight:500;flex:0 1 auto;min-height:0;overflow:auto}
+#mc .act{padding:6px 10px;font-size:12px;line-height:1.5}
+#mc .act code{font-size:13px}
+#mc .act button{padding:2px 8px;font-size:11px}
+#mc .next{font-size:12px;padding-top:6px;max-height:22vh;overflow:auto}
+#mc .nav{margin-top:auto}
+#mc .nav button{padding:8px;font-size:13px}
+</style>
+<style>
+/* 人・Botのプルダウンは、一番長い選択肢に合わせて幅を広げる（文字を見切れさせない） */
+td select[data-f="who"],td select[data-f="bot"]{width:auto;min-width:100%;max-width:none}
+td.ctl{min-width:112px}
+td.tm{min-width:74px}
+</style>
 </head><body>
 <h1>VCイベント台本メーカー</h1>
 <p class="sub">みんなで同時に編集できる台本です。変更は自動で保存され、開いている全員にすぐ反映されます。</p>
@@ -74,105 +159,62 @@ window.FIREBASE_CONFIG={
 <div class="bar" id="tabs"></div>
 <div class="bar">
 <input id="tname" placeholder="タブ名">
+<input id="tcolor" type="color" title="タブの色" style="width:40px;height:34px;padding:0">
+<label class="st edit" style="white-space:nowrap"><input type="checkbox" id="ttime" style="width:auto"> 時間欄</label>
 <button id="deltab" class="edit">タブ削除</button>
 <span style="flex:1"></span>
 <button id="addl" class="edit">＋セリフ行</button>
 <button id="adds" class="edit">＋セクション帯</button>
-<button id="exp">書き出し(表にコピー)</button>
-<button id="imp" class="edit">取り込み</button>
-<button id="ppl" class="edit">人の登録</button>
-<button id="lst" class="edit">項目の登録</button>
-<button id="tpl" class="edit">＋途中参加受付のひな形</button>
+<button id="tpl" class="edit">＋途中参加受付</button>
+<button id="set" class="edit">設定</button>
+<button id="exp">書き出し・保存</button>
 <button class="pri" id="mcb">▶ MCモード</button>
 </div>
 <div class="bar" id="legend"></div>
-<div class="wrap"><table>
-<thead><tr><th></th><th>時間</th><th>人</th><th style="min-width:300px">セリフ</th><th>役職</th><th>Bot</th><th>コマンド</th><th>送信先TC</th><th>作業内容</th></tr></thead>
-<tbody id="rows"></tbody></table></div>
-<div id="empty"><p>まだ台本がありません。</p><button class="pri edit" id="first">最初の台本を作る</button> <button class="edit" id="local" style="display:none">このブラウザに残っている台本を取り込む</button></div>
+<div class="wrap"><table id="tbl"><thead><tr><th></th><th class="tm">時間</th><th>人</th><th style="min-width:300px">セリフ</th><th>Bot</th><th>コマンド</th><th>コマンド送信先TC</th><th>作業内容</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="empty"><p>まだ台本がありません。</p><button class="pri edit" id="first">最初の台本を作る</button></div>
 <p class="hint">⬆⬇で並べ替え、▶でその行からMCモード開始。同じ行を同時に編集すると、後から保存した内容が残ります。</p>
 </div>
-<div id="dl" hidden></div>
-<div class="modal" id="modal"><div class="box"><b id="mtitle"></b><textarea id="mtext"></textarea>
-<div class="bar"><button id="mcopy">コピー</button><button id="mdo" class="pri">現在のタブに追加</button><span style="flex:1"></span><button id="mclose">閉じる</button></div></div></div>
-<div class="modal" id="lm"><div class="box"><b>項目の登録（役職・Bot・送信先TC）</b>
-<div id="llist" style="display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto"></div>
-<div class="bar"><span class="st">登録した項目は台本のプルダウンに出ます。名前を変えても、すでに台本に入っている値は自動では変わりません。</span><span style="flex:1"></span><button id="lclose">閉じる</button></div></div></div>
-<div class="modal" id="pm"><div class="box"><b>人の登録（名前と色）</b><div id="plist" style="display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto"></div>
-<div class="bar"><input id="pn" placeholder="新しい名前" style="flex:1;min-width:120px"><input id="pc" type="color" value="#5b4bdb" style="width:44px;padding:0"><button id="padd" class="pri">追加</button></div>
-<div class="bar"><span class="st">登録した人は「人」の欄の候補に出ます。台本に出ない人も登録できます。名前を変えても、台本の「人」欄は自動では変わりません。</span><span style="flex:1"></span><button id="pclose">閉じる</button></div></div></div>
-<div id="mc"></div>
 
+<div class="modal" id="modal"><div class="box"><b id="mtitle"></b><textarea id="mtext"></textarea>
+<div class="bar"><button id="mcopy">コピー</button><button id="mcsv">CSVで保存（スプレッドシート用）</button><button id="mpdf">PDFで保存</button><button id="mdo" class="pri">現在のタブに追加</button><span style="flex:1"></span><button id="mclose">閉じる</button></div>
+<div class="st" id="mhint"></div></div></div>
+<div class="modal" id="lm"><div class="box"><b>項目の登録（Bot・コマンド送信先TC・定型文）</b>
+<div id="llist" class="col" style="gap:14px;max-height:60vh;overflow:auto"></div>
+<div class="bar"><span class="st">登録した項目は台本のプルダウンに出ます。名前を変えても、すでに台本に入っている値は自動では変わりません。</span><span style="flex:1"></span><button id="lclose">閉じる</button></div></div></div>
+<div class="modal" id="pm"><div class="box"><b>人の登録（名前と色）</b><div id="plist" class="col" style="max-height:50vh;overflow:auto"></div>
+<div class="bar edit"><input id="pn" placeholder="新しい名前（例：男性MC）" style="flex:1;min-width:120px"><input id="pc" type="color" value="#8aa0c8" style="width:44px;padding:0"><button id="padd" class="pri">追加</button></div>
+<div class="bar"><span class="st">ここで登録した人が、台本の「人」のプルダウンに出ます。人を選ぶと、その行の色が変わります。名前を変えても、台本の「人」欄は自動では変わりません。</span><span style="flex:1"></span><button id="pclose">閉じる</button></div></div></div>
+<div class="modal" id="sm"><div class="box" style="max-width:340px"><b>設定</b>
+<div class="col"><button id="imp" class="edit" style="text-align:left;padding:10px 14px">取り込み</button><button id="ppl" class="edit" style="text-align:left;padding:10px 14px">人の登録</button><button id="lst" class="edit" style="text-align:left;padding:10px 14px">項目の登録</button></div>
+<div class="bar" style="justify-content:flex-end;margin:0"><button id="smclose">閉じる</button></div></div></div>
+<div class="modal" id="dm"><div class="box" style="max-width:380px"><b>本当に削除しますか？</b><div id="dsub" class="st"></div><div class="bar" style="justify-content:flex-end;margin:0"><button id="dno">やめる</button><button id="dok" class="pri">削除する</button></div></div></div>
+<div id="mc"></div>
 <script>
-const F=['time','who','text','role','bot','cmd','tc','note'];
+const F=['time','who','text','bot','cmd','tc','note'];
+const H=['時間','人','セリフ','Bot','コマンド','コマンド送信先TC','作業内容'];
+const LB=['','時間','人','セリフ','Bot','コマンド','コマンド送信先TC','作業内容'];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const byOrd=(a,b)=>(a.ord||0)-(b.ord||0);
-let db=null,canW=true,tabs=[],rows=[],cur=null,M=null,ready=false;
+let db=null,canW=true,tabs=[],rows=[],cur=null,M=null,ready=false,cols={},lists={bots:[],tcs:[],snips:[],pord:[]},snipTab=null,legendKey='';
 const tabC=()=>db.collection('tabs'),rowC=()=>db.collection('rows');
-let cols={},legendKey='',lists={roles:[],bots:[],tcs:[],cmds:[]};
-function fillSel(el,r){
-  const f=el.dataset.f,v=r[f]||'';
-  let l=f==='role'?lists.roles:f==='bot'?lists.bots:f==='tc'?lists.tcs:lists.cmds.filter(c=>!r.bot||!c.bot||c.bot===r.bot).map(c=>c.cmd);
-  l=[...new Set(l)];const extra=v&&!l.includes(v),sig=JSON.stringify([l,extra?v:'']);
-  if(el===document.activeElement&&el.dataset.sig!=null)return;
-  if(el.dataset.sig!==sig){el.dataset.sig=sig;
-    el.innerHTML='<option value="">—</option>'+l.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+(extra?`<option value="${esc(v)}">${esc(v)}（未登録）</option>`:'')+'<option value="__add__">＋登録・編集…</option>'}
-  el.value=v;
-}
-const LK=[['roles','役職'],['bots','Bot'],['tcs','送信先TC']];
-function renderLists(){
-  const a=document.activeElement;if(a&&a.matches('input,select')&&$('#llist').contains(a))return;
-  const d=canW?'':' disabled',bo=sel=>lists.bots.map(b=>`<option value="${esc(b)}"${b===sel?' selected':''}>${esc(b)}</option>`).join('');
-  $('#llist').innerHTML=LK.map(([k,t])=>{
-    const items=lists[k].map((x,i)=>k==='cmds'
-      ?`<div class="bar" style="margin:0"><select data-k="${k}" data-i="${i}" data-p="bot"${d}><option value="">（Bot指定なし）</option>${bo(x.bot)}</select><input data-k="${k}" data-i="${i}" data-p="cmd" value="${esc(x.cmd)}" style="flex:1"${d}><button class="edit" data-del="${k}:${i}">✕</button></div>`
-      :`<div class="bar" style="margin:0"><input data-k="${k}" data-i="${i}" value="${esc(x)}" style="flex:1"${d}><button class="edit" data-del="${k}:${i}">✕</button></div>`).join('');
-    const add=k==='cmds'?`<select data-new-bot><option value="">（Bot指定なし）</option>${bo('')}</select><input data-new="${k}" placeholder="例: /start 1" style="flex:1">`:`<input data-new="${k}" placeholder="新しい${t}" style="flex:1">`;
-    return `<div id="lsec-${k}"><b>${t}</b><div style="display:flex;flex-direction:column;gap:6px;margin:6px 0">${items}</div><div class="bar edit" style="margin:0">${add}<button class="pri" data-add="${k}">追加</button></div></div>`}).join('');
-}
-const saveLists=()=>{lists.roles=lists.roles.filter(Boolean);lists.bots=lists.bots.filter(Boolean);lists.tcs=lists.tcs.filter(Boolean);lists.cmds=lists.cmds.filter(c=>c&&c.cmd);return db.doc('meta/lists').set(lists).catch(fail)};
-function openLists(k){renderLists();$('#lm').classList.add('on');const s=k&&$('#lsec-'+k);if(s){s.scrollIntoView();const i=s.querySelector('[data-new]');if(i)i.focus()}}
-$('#lst').onclick=()=>openLists();
-$('#lclose').onclick=()=>$('#lm').classList.remove('on');
-$('#llist').addEventListener('change',e=>{const t=e.target,k=t.dataset.k;if(!k)return;const i=+t.dataset.i;
-  if(k==='cmds')lists.cmds[i]={...lists.cmds[i],[t.dataset.p]:t.value.trim()};else lists[k][i]=t.value.trim();
-  saveLists()});
-$('#llist').addEventListener('click',e=>{
-  const a=e.target.dataset.add,dl=e.target.dataset.del;
-  if(a){const sec=e.target.closest('[id^=lsec-]'),inp=sec.querySelector('[data-new]'),v=inp.value.trim();if(!v)return;
-    if(a==='cmds')lists.cmds.push({bot:sec.querySelector('[data-new-bot]').value,cmd:v});else lists[a].push(v);
-    inp.value='';saveLists()}
-  else if(dl){const p=dl.split(':');lists[p[0]].splice(+p[1],1);saveLists()}
-});
-const hex=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
-const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
-const colOf=n=>!n?'':(cols[n]||hex(hue(n),60,52));
-function renderLegend(){
-  const names=[...new Set([...Object.keys(cols),...curRows().filter(r=>r.t==='line'&&r.who).map(r=>r.who)])];
-  const key=JSON.stringify([names,names.map(colOf),canW]);
-  if(key===legendKey)return;legendKey=key;
-  $('#legend').innerHTML=names.map(n=>{const c=colOf(n);return `<label class="chip" style="--pc:${c}"><input type="color" value="${c}" data-who="${esc(n)}"${canW?'':' disabled'}>${esc(n)}</label>`}).join('');
-}
-$('#legend').addEventListener('change',e=>{const n=e.target.dataset.who;if(n)db.doc('meta/colors').set({...cols,[n]:e.target.value}).catch(fail)});
-const saveCols=m=>db.doc('meta/colors').set(m).catch(fail);
-function renderPeople(){
-  {const a=document.activeElement;if(a&&a.matches('input')&&$('#plist').contains(a))return}
-  $('#plist').innerHTML=Object.keys(cols).map(n=>`<div class="bar" style="margin:0"><input type="color" value="${esc(cols[n])}" data-pn="${esc(n)}" style="width:44px;padding:0"${canW?'':' disabled'}><input value="${esc(n)}" data-old="${esc(n)}" style="flex:1"${canW?'':' disabled'}><button class="edit" data-pdel="${esc(n)}">✕</button></div>`).join('')||'<span class="st">まだ誰も登録されていません</span>';
-}
-$('#ppl').onclick=()=>{renderPeople();$('#pm').classList.add('on')};
-$('#pclose').onclick=()=>$('#pm').classList.remove('on');
-$('#padd').onclick=()=>{const n=$('#pn').value.trim();if(!n)return;saveCols({...cols,[n]:$('#pc').value});$('#pn').value=''};
-$('#plist').addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.pn)saveCols({...cols,[t.dataset.pn]:t.value});
-  else if(t.dataset.old!==undefined){const o=t.dataset.old,n=t.value.trim();if(!n||n===o)return;const m={};for(const k of Object.keys(cols))m[k===o?n:k]=cols[k];saveCols(m)}});
-$('#plist').addEventListener('click',e=>{const n=e.target.dataset.pdel;if(n===undefined)return;const m={...cols};delete m[n];saveCols(m)});
-const curRows=()=>rows.filter(r=>r.tab===cur).sort(byOrd);
-const tabNow=()=>tabs.find(t=>t.id===cur);
 const st=m=>{$('#st').textContent=m||''};
 const fail=e=>st('保存できませんでした（'+((e&&e.code)||'error')+'）。編集権限が必要です。共有メニューで編集者かコントリビューターにしてもらってください');
-const newLine=w=>({t:'line',time:'',who:w||'MC',text:'',role:'',bot:'',cmd:'',tc:'',note:''});
+const curRows=()=>rows.filter(r=>r.tab===cur).sort(byOrd);
+const tabNow=()=>tabs.find(t=>t.id===cur);
+const noTime=t=>!!t&&(t.notime!==undefined?t.notime:/途中参加/.test(t.name||''));
+const newLine=w=>({t:'line',time:'',who:w||'',text:'',bot:'',cmd:'',tc:'',note:''});
+const hex=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
+const colOf=n=>!n?'':(cols[n]||hex(hue(n),34,56));
+const people=()=>{const ks=Object.keys(cols),o=(lists.pord||[]).filter(n=>ks.includes(n));return [...o,...ks.filter(n=>!o.includes(n)).sort()]};
+function saveCols(m){return db.doc('meta/colors').set(m).catch(fail)}
+function saveLists(){lists.bots=lists.bots.filter(Boolean);lists.tcs=lists.tcs.filter(Boolean);lists.snips=(lists.snips||[]).filter(x=>x&&x.text);return db.doc('meta/lists').set(lists).catch(fail)}
+function removePerson(n){const m={...cols};delete m[n];lists.pord=(lists.pord||[]).filter(x=>x!==n);saveCols(m);saveLists()}
+function askDel(sub,fn){$('#dsub').textContent=sub;$('#dm').classList.add('on');
+  $('#dok').onclick=()=>{$('#dm').classList.remove('on');fn()};$('#dno').onclick=()=>$('#dm').classList.remove('on')}
 
 /* 保存（入力は0.5秒まとめて、1行ずつ順番に） */
 const pend={},tm={},chain={};
@@ -184,10 +226,13 @@ function flush(id){const d=pend[id];if(!d)return;delete pend[id];clearTimeout(tm
 const trs=new Map();
 function render(){
   if(!tabs.find(t=>t.id===cur))cur=tabs.length?tabs[0].id:null;
-  $('#tabs').innerHTML=tabs.map(t=>`<button class="tab${t.id===cur?' on':''}" data-tab="${esc(t.id)}">${esc(t.name)}</button>`).join('')+'<button class="edit" data-tab="new">＋</button>';
+  $('#tabs').innerHTML=tabs.map(t=>`<button class="tab${t.id===cur?' on':''}" data-tab="${esc(t.id)}"${t.color?` style="--tc:${esc(t.color)}"`:''}>${esc(t.name)}</button>`).join('')+'<button class="edit" data-tab="new">＋</button>';
   const t=tabNow();
   if(t&&document.activeElement!==$('#tname'))$('#tname').value=t.name||'';
   $('#tname').disabled=!canW||!t;
+  $('#tcolor').value=(t&&t.color)||'#2f3a56';$('#tcolor').disabled=!canW||!t;
+  $('#ttime').checked=!noTime(t);$('#ttime').disabled=!canW||!t;
+  $('#tbl').classList.toggle('notime',noTime(t));
   $('#empty').style.display=ready&&!tabs.length?'block':'none';
   $('.wrap').style.display=tabs.length?'':'none';
   renderRows();
@@ -195,78 +240,171 @@ function render(){
 function mkRow(r){
   const tr=document.createElement('tr');tr.dataset.id=r.id;tr.dataset.t=r.t;
   const d=canW?'':' disabled';
-  const sel=(f,w,c)=>`<td${c?` class="${c}"`:''} style="width:${w}px"><select data-f="${f}"${d}></select></td>`;
   const ctl=`<td class="ctl"><div><button class="edit" data-a="up">⬆</button><button class="edit" data-a="down">⬇</button><button data-a="play">▶</button><button class="edit" data-a="al">＋行</button><button class="edit" data-a="as">＋帯</button><button class="edit" data-a="del">✕</button></div></td>`;
-  const inp=(f,l,w,c)=>`<td${c?` class="${c}"`:''} style="width:${w}px"><input data-f="${f}"${l?` list="dl-${l}"`:''}${d}></td>`;
-  tr.innerHTML=r.t==='sec'
-    ?ctl+`<td colspan="8"><input data-f="text"${d}></td>`
-    :ctl+inp('time',0,70)+inp('who','who',100)+`<td><textarea data-f="text" rows="1"${d}></textarea></td>`+sel('role',90)+sel('bot',110,'botc')+inp('cmd',0,160,'botc')+sel('tc',120,'botc')+inp('note',0,160);
+  const sel=(f,w,c)=>`<td${c?` class="${c}"`:''} style="width:${w}px"><select data-f="${f}"${d}></select></td>`;
+  const ta=(f,w,c,pick)=>`<td${c?` class="${c}"`:''} style="width:${w}px"><textarea data-f="${f}" rows="1"${d}></textarea>${pick?`<select data-pick="${pick}" class="pick"${d}></select>`:''}</td>`;
+  tr.innerHTML=r.t==='sec'?ctl+`<td colspan="7"><input data-f="text"${d}></td>`
+   :ctl+`<td class="tm" style="width:70px"><input data-f="time"${d}></td>`+sel('who',110)+`<td><textarea data-f="text" rows="1"${d}></textarea><select data-snip class="snip"${d}></select></td>`+sel('bot',110,'botc')+ta('cmd',200,'botc')+ta('tc',170,'botc','tc')+ta('note',180);
+  if(r.t!=='sec')tr.querySelectorAll(':scope>td').forEach((td,i)=>{if(LB[i])td.dataset.l=LB[i]});
   if(r.t==='sec')tr.className='sec';
   return tr;
 }
+function fillSel(el,r){
+  const f=el.dataset.f,v=r[f]||'';
+  const l=[...new Set(f==='who'?people():lists.bots)],extra=v&&!l.includes(v),sig=JSON.stringify([l,extra?v:'']);
+  if(el===document.activeElement&&el.dataset.sig!=null)return;
+  if(el.dataset.sig!==sig){el.dataset.sig=sig;
+    el.innerHTML='<option value="">—</option>'+l.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+(extra?`<option value="${esc(v)}">${esc(v)}（未登録）</option>`:'')+`<option value="__add__">＋${f==='who'?'人':'Bot'}の登録・編集…</option>`}
+  el.value=v;
+}
+function fillPick(el){
+  const l=lists.tcs,sig=JSON.stringify(l);
+  if(el===document.activeElement||el.dataset.sig===sig)return;el.dataset.sig=sig;
+  el.innerHTML='<option value="">登録から選ぶ…</option>'+l.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+'<option value="__add__">＋登録・編集…</option>';el.value='';
+}
+function fillSnip(el,r){
+  if(el===document.activeElement)return;
+  const all=(lists.snips||[]).filter(x=>!x.tab||x.tab===cur),mine=all.filter(x=>!x.who||x.who===r.who),others=all.filter(x=>x.who&&x.who!==r.who);
+  const sig=JSON.stringify([mine,others]);
+  if(el.dataset.sig===sig)return;el.dataset.sig=sig;
+  const op=x=>`<option value="${esc(x.id)}">${esc((x.who?x.who+'：':'')+x.text.replace(/\s+/g,' ').slice(0,30))}</option>`;
+  el.innerHTML='<option value="">定型文を入れる…</option>'+(mine.length?`<optgroup label="この人・共通">${mine.map(op).join('')}</optgroup>`:'')+(others.length?`<optgroup label="ほかの人">${others.map(op).join('')}</optgroup>`:'')+'<option value="__add__">＋定型文を登録・編集…</option>';
+  el.value='';
+}
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}
+function growAll(){$('#rows').querySelectorAll('textarea[data-f]').forEach(grow)}
+addEventListener('resize',growAll);
 function renderRows(){
-  const tb=$('#rows'),list=curRows(),seen=new Set();
-  let prev=null;
+  const tb=$('#rows'),list=curRows(),seen=new Set();let prev=null;
   list.forEach(r=>{
     let tr=trs.get(r.id);
     if(!tr||tr.dataset.t!==r.t){const n=mkRow(r);if(tr)tr.replaceWith(n);tr=n;trs.set(r.id,tr)}
-    tr.querySelectorAll('[data-f]').forEach(el=>{if(el.tagName==='SELECT'){fillSel(el,r);return}
+    tr.querySelectorAll('[data-f]').forEach(el=>{
+      if(el.tagName==='SELECT'){fillSel(el,r);return}
       const v=r[el.dataset.f]||'';
       if(el!==document.activeElement&&el.value!==v)el.value=v;
-      if(el.tagName==='TEXTAREA')grow(el);
     });
-    seen.add(r.id);if(r.t==='line'&&r.who)tr.style.setProperty('--pc',colOf(r.who));else tr.style.removeProperty('--pc');
-    const want=prev?prev.nextSibling:tb.firstChild;
-    if(tr!==want)tb.insertBefore(tr,want);
-    prev=tr;
+    const sn=tr.querySelector('select[data-snip]');if(sn)fillSnip(sn,r);
+    const pk=tr.querySelector('select[data-pick]');if(pk)fillPick(pk);
+    seen.add(r.id);
+    if(r.t==='line'&&r.who)tr.style.setProperty('--pc',colOf(r.who));else tr.style.removeProperty('--pc');
+    const want=prev?prev.nextSibling:tb.firstChild;if(tr!==want)tb.insertBefore(tr,want);prev=tr;
   });
   for(const [id,tr] of [...trs])if(!seen.has(id)){tr.remove();trs.delete(id)}
-  const all=k=>[...new Set([...(k==='who'?Object.keys(cols):[]),...rows.map(r=>r[k])].filter(Boolean))];
-  $('#dl').innerHTML=['who','role','bot','tc'].map(k=>`<datalist id="dl-${k}">${all(k).map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`).join('');
-  renderLegend();if(M!=null)mcRender();
+  growAll();renderLegend();if(M!=null)mcRender();
 }
-function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}
+
+/* 人の色ラベル（✕で登録から削除） */
+function renderLegend(){
+  const ns=people(),key=JSON.stringify([ns,ns.map(colOf),canW]);
+  if(key===legendKey)return;legendKey=key;
+  $('#legend').innerHTML=ns.map(n=>{const c=colOf(n);return `<span class="chip" style="--pc:${c}"><input type="color" value="${c}" data-who="${esc(n)}"${canW?'':' disabled'}>${esc(n)}${canW?`<button class="x" data-wdel="${esc(n)}" title="削除">✕</button>`:''}</span>`}).join('')+(canW?'<button class="edit" data-wadd title="人を登録" style="padding:4px 12px">＋</button>':'');
+}
+$('#legend').addEventListener('change',e=>{const n=e.target.dataset.who;if(n)saveCols({...cols,[n]:e.target.value})});
+$('#legend').addEventListener('click',e=>{const t=e.target;if(t.dataset.wadd!==undefined){openPeople();setTimeout(()=>$('#pn').focus(),50);return}const n=t.dataset.wdel;if(n!==undefined)removePerson(n)});
+
+/* 人の登録 */
+function renderPeople(){
+  const a=document.activeElement;if(a&&a.matches('input')&&$('#plist').contains(a))return;
+  const d=canW?'':' disabled';
+  $('#plist').innerHTML=people().map((n,i)=>`<div class="bar" style="margin:0"><input type="color" value="${esc(cols[n])}" data-pn="${esc(n)}" style="width:44px;padding:0"${d}><input value="${esc(n)}" data-old="${esc(n)}" style="flex:1"${d}><button class="mvb edit" data-pmv="${i}:-1">⬆</button><button class="mvb edit" data-pmv="${i}:1">⬇</button><button class="edit" data-pdel="${esc(n)}">✕</button></div>`).join('')||'<span class="st">まだ誰も登録されていません</span>';
+}
+function openPeople(){renderPeople();$('#pm').classList.add('on')}
+$('#ppl').onclick=openPeople;
+$('#pclose').onclick=()=>$('#pm').classList.remove('on');
+$('#set').onclick=()=>$('#sm').classList.add('on');
+$('#smclose').onclick=()=>$('#sm').classList.remove('on');
+$('#sm').addEventListener('click',e=>{if(e.target.closest('.col button'))$('#sm').classList.remove('on')});
+$('#padd').onclick=()=>{const n=$('#pn').value.trim();if(!n||cols[n]!==undefined)return;lists.pord=[...people(),n];saveCols({...cols,[n]:$('#pc').value});saveLists();$('#pn').value=''};
+$('#plist').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.pn)saveCols({...cols,[t.dataset.pn]:t.value});
+  else if(t.dataset.old!==undefined){const o=t.dataset.old,n=t.value.trim();if(!n||n===o||cols[n]!==undefined)return;
+    const m={};for(const k of Object.keys(cols))m[k===o?n:k]=cols[k];lists.pord=people().map(x=>x===o?n:x);saveCols(m);saveLists()}});
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pdel!==undefined)removePerson(b.dataset.pdel);
+  else if(b.dataset.pmv){const p=b.dataset.pmv.split(':').map(Number),a=people(),j=p[0]+p[1];if(j<0||j>=a.length)return;[a[p[0]],a[j]]=[a[j],a[p[0]]];lists.pord=a;saveLists()}});
+
+/* 項目の登録（Bot・コマンド送信先TC・定型文） */
+const LK=[['bots','Bot'],['tcs','コマンド送信先TC']];
+function renderLists(force){
+  const a=document.activeElement;if(!force&&a&&a.matches('input,select,textarea')&&$('#llist').contains(a))return;
+  const d=canW?'':' disabled';
+  const mv=(k,i)=>`<button class="mvb edit" data-mv="${k}:${i}:-1">⬆</button><button class="mvb edit" data-mv="${k}:${i}:1">⬇</button>`;
+  const simple=LK.map(([k,t])=>`<div id="lsec-${k}"><b>${t}</b><div class="col">${lists[k].map((x,i)=>`<div class="bar" style="margin:0"><input data-k="${k}" data-i="${i}" value="${esc(x)}" style="flex:1"${d}>${mv(k,i)}<button class="edit" data-del="${k}:${i}">✕</button></div>`).join('')}</div><div class="bar edit" style="margin:0"><input data-new="${k}" placeholder="新しい${t}" style="flex:1"><button class="pri" data-add="${k}">追加</button></div></div>`).join('');
+  if(!tabs.find(t=>t.id===snipTab))snipTab=cur;
+  const wo=s=>'<option value="">（共通）</option>'+people().map(n=>`<option value="${esc(n)}"${n===s?' selected':''}>${esc(n)}</option>`).join('');
+  const items=(lists.snips||[]).map((x,i)=>({x,i})).filter(o=>!o.x.tab||o.x.tab===snipTab).map(o=>`<div class="bar" style="margin:0;align-items:flex-start"><select data-k="snips" data-i="${o.i}" data-p="who" style="width:110px"${d}>${wo(o.x.who)}</select><textarea data-k="snips" data-i="${o.i}" data-p="text" rows="2" style="flex:1;min-width:160px"${d}>${esc(o.x.text)}</textarea>${mv('snips',o.i)}<button class="edit" data-del="snips:${o.i}">✕</button></div>`).join('');
+  const sn=`<div id="lsec-snips"><b>定型文</b> <select id="snipTabSel" style="width:auto">${tabs.map(t=>`<option value="${esc(t.id)}"${t.id===snipTab?' selected':''}>${esc(t.name)}</option>`).join('')}</select><div class="st">選んだタブの台本だけで使える定型文です。台本と途中参加受付で別々に登録できます。人を選ぶと、その人の行で先に出ます。</div><div class="col">${items}</div><div class="bar edit" style="margin:0;align-items:flex-start"><select data-new-who style="width:110px">${wo('')}</select><textarea data-new="snips" rows="2" placeholder="新しい定型文" style="flex:1;min-width:160px"></textarea><button class="pri" data-add="snips">追加</button></div></div>`;
+  $('#llist').innerHTML=simple+sn;
+}
+function openLists(k){if(k==='snips')snipTab=cur;renderLists(true);$('#lm').classList.add('on');const s=k&&$('#lsec-'+k);if(s){s.scrollIntoView();const i=s.querySelector('[data-new]');if(i)i.focus()}}
+$('#lst').onclick=()=>openLists();
+$('#lclose').onclick=()=>$('#lm').classList.remove('on');
+$('#llist').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='snipTabSel'){snipTab=t.value;renderLists(true);return}
+  const k=t.dataset.k;if(!k)return;const i=+t.dataset.i;
+  if(k==='snips')lists.snips[i]={...lists.snips[i],[t.dataset.p]:t.value.trim()};else lists[k][i]=t.value.trim();
+  saveLists()});
+$('#llist').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.add){const sec=b.closest('[id^=lsec-]'),inp=sec.querySelector('[data-new]'),v=inp.value.trim();if(!v)return;
+    if(D.add==='snips')lists.snips.push({id:uid('s'),tab:snipTab,who:sec.querySelector('[data-new-who]').value,text:v});else lists[D.add].push(v);
+    inp.value='';saveLists()}
+  else if(D.del){const p=D.del.split(':');lists[p[0]].splice(+p[1],1);saveLists()}
+  else if(D.mv){const p=D.mv.split(':'),k=p[0],i=+p[1],dir=+p[2],arr=lists[k];let idx=arr.map((_,n)=>n);
+    if(k==='snips')idx=idx.filter(n=>!arr[n].tab||arr[n].tab===snipTab);
+    const q=idx[idx.indexOf(i)+dir];if(q===undefined)return;[arr[i],arr[q]]=[arr[q],arr[i]];saveLists()}
+});
 
 /* 行の操作 */
 document.addEventListener('input',e=>{
   const el=e.target,f=el.dataset&&el.dataset.f,tr=el.closest&&el.closest('tr');
   if(!f||!tr)return;
   if(el.tagName==='SELECT'){
-    const r=rows.find(x=>x.id===tr.dataset.id)||{};
-    if(el.value==='__add__'){el.value=r[f]||'';openLists({role:'roles',bot:'bots',tc:'tcs',cmd:'cmds'}[f]);return}
-    if(f==='cmd'&&el.value&&!r.bot){const c=lists.cmds.find(x=>x.cmd===el.value&&x.bot);if(c)queue(tr.dataset.id,'bot',c.bot)}
+    if(el.value==='__add__'){const r=rows.find(x=>x.id===tr.dataset.id)||{};el.value=r[f]||'';if(f==='who')openPeople();else openLists('bots');return}
+    if(f==='who')tr.style.setProperty('--pc',colOf(el.value));
   }
   queue(tr.dataset.id,f,el.value);
   if(el.tagName==='TEXTAREA')grow(el);
 });
 document.addEventListener('focusout',e=>{const tr=e.target.closest&&e.target.closest('tr[data-id]');if(tr)flush(tr.dataset.id)});
+$('#rows').addEventListener('change',e=>{
+  const el=e.target;if(!el.matches)return;
+  const tr=el.closest('tr'),id=tr&&tr.dataset.id;
+  if(el.matches('select[data-snip]')){
+    const v=el.value;el.value='';
+    if(v==='__add__'){openLists('snips');return}
+    const sn=(lists.snips||[]).find(x=>x.id===v);if(!sn)return;
+    const ta=tr.querySelector('textarea[data-f="text"]'),wi=tr.querySelector('select[data-f="who"]');
+    ta.value=ta.value?ta.value+'\n'+sn.text:sn.text;grow(ta);queue(id,'text',ta.value);
+    if(sn.who&&wi&&!wi.value){wi.value=sn.who;queue(id,'who',sn.who);tr.style.setProperty('--pc',colOf(sn.who))}
+    flush(id);
+  }else if(el.matches('select[data-pick]')){
+    const v=el.value;el.value='';
+    if(v==='__add__'){openLists('tcs');return}
+    if(!v)return;const ta=tr.querySelector('textarea[data-f="tc"]');ta.value=v;grow(ta);queue(id,'tc',v);flush(id);
+  }
+});
 const addRow=(data,ord)=>rowC().doc(uid('r')).set({tab:cur,ord,...data}).catch(fail);
 const lastOrd=()=>{const l=curRows();return l.length?l[l.length-1].ord:0};
-let armedRow=null;
 $('#rows').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.closest('tr').dataset.id,l=curRows(),i=l.findIndex(r=>r.id===id),r=l[i];
   if(a==='play'){openMC(id);return}
-  if(a==='up'||a==='down'){
-    const o=l[a==='up'?i-1:i+1];if(!o)return;
-    Promise.all([rowC().doc(r.id).update({ord:o.ord}),rowC().doc(o.id).update({ord:r.ord})]).catch(fail);
-  }else if(a==='al'||a==='as'){
-    const hi=l[i+1],ord=hi?(r.ord+hi.ord)/2:r.ord+1;
-    addRow(a==='al'?newLine(r.who):{t:'sec',text:'新しいセクション'},ord);
-  }else if(a==='del'){
-    if(armedRow!==id){armedRow=id;b.textContent='本当に？';setTimeout(()=>{armedRow=null;b.textContent='✕'},2200);return}
-    armedRow=null;rowC().doc(id).delete().catch(fail);
-  }
+  if(a==='up'||a==='down'){const o=l[a==='up'?i-1:i+1];if(!o)return;Promise.all([rowC().doc(r.id).update({ord:o.ord}),rowC().doc(o.id).update({ord:r.ord})]).catch(fail)}
+  else if(a==='al'||a==='as'){const hi=l[i+1],ord=hi?(r.ord+hi.ord)/2:r.ord+1;addRow(a==='al'?newLine(r.who):{t:'sec',text:'新しいセクション'},ord)}
+  else if(a==='del')askDel('この行を削除します。',()=>rowC().doc(id).delete().catch(fail));
 });
 $('#addl').onclick=()=>{const l=curRows(),w=([...l].reverse().find(x=>x.t==='line')||{}).who;addRow(newLine(w),lastOrd()+1)};
 $('#adds').onclick=()=>addRow({t:'sec',text:'新しいセクション'},lastOrd()+1);
 
 /* タブ */
-async function createTab(name,list){
+async function createTab(name,list,extra){
   const id=uid('t');
-  await tabC().doc(id).set({name,ord:Date.now()});
+  await tabC().doc(id).set({name,ord:Date.now(),...(extra||{})});
   cur=id;
   for(let i=0;i<list.length;i++)await rowC().doc(uid('r')).set({tab:id,ord:i+1,...list[i]});
+  return id;
 }
 $('#tabs').addEventListener('click',async e=>{
   const v=e.target.dataset.tab;if(v==null)return;
@@ -276,58 +414,86 @@ $('#tabs').addEventListener('click',async e=>{
 let tnT;
 $('#tname').addEventListener('input',e=>{clearTimeout(tnT);const v=e.target.value||'無題',id=cur;
   tnT=setTimeout(()=>tabC().doc(id).update({name:v}).catch(fail),500)});
-let armedTab=false;
-$('#deltab').onclick=async e=>{
+$('#tcolor').addEventListener('change',e=>tabC().doc(cur).update({color:e.target.value}).catch(fail));
+$('#ttime').addEventListener('change',e=>tabC().doc(cur).update({notime:!e.target.checked}).catch(fail));
+$('#deltab').onclick=e=>{
   const b=e.target;
   if(tabs.length<2){b.textContent='最後のタブは削除不可';setTimeout(()=>b.textContent='タブ削除',1500);return}
-  if(!armedTab){armedTab=true;b.textContent='全員から消えます。本当に？';setTimeout(()=>{armedTab=false;b.textContent='タブ削除'},3000);return}
-  armedTab=false;b.textContent='タブ削除';
   const id=cur,ids=rows.filter(r=>r.tab===id).map(r=>r.id);
-  try{for(const r of ids)await rowC().doc(r).delete();await tabC().doc(id).delete()}catch(x){fail(x)}
+  askDel('このタブと中の行がすべて消えます（共有している全員の画面からも消えます）。',async()=>{try{for(const r of ids)await rowC().doc(r).delete();await tabC().doc(id).delete()}catch(x){fail(x)}});
 };
-$('#first').onclick=()=>createTab('台本',[{t:'sec',text:'事前ミーティング'},{...newLine('MC'),time:'19:00',text:'みなさんこんばんは！',role:'MC'}]).catch(fail);
+$('#first').onclick=()=>createTab('台本',[{t:'sec',text:'事前ミーティング'},newLine()]).catch(fail);
 $('#tpl').onclick=()=>{
-  const L=(who,text,o)=>({...newLine(who),text,role:'MC',...(o||{})});
+  const L=n=>({...newLine(),note:n||''});
   createTab('途中参加受付',[
-    {t:'sec',text:'途中参加者の受付（開始後に来た人へ）'},
-    L('MC','いらっしゃいませ！イベントはもう始まっていますが、途中からでも大丈夫です。',{note:'入室を確認'}),
-    L('MC','まず、お名前（表示名）を教えてください。',{note:'参加者リストに追記'}),
-    {t:'sec',text:'現在の進行状況の説明'},
-    L('MC','いまは【　】のパートです。このあと【　】が始まります。',{note:'進行状況を見て【　】を埋める'}),
-    L('MC','ここまでのルールを簡単にご説明します。【ルールを記入】'),
-    {t:'sec',text:'参加の案内'},
-    L('MC','それでは【　】のVCへ移動をお願いします。',{bot:'（Bot名）',cmd:'（コマンド）',tc:'（送信先TC）',note:'移動用のコマンドを実行'}),
-    L('MC','移動できましたか？聞こえないときは教えてくださいね。'),
-    {t:'sec',text:'合流後'},
-    L('MC','ここからは皆さんと一緒に楽しんでいきましょう！'),
-    L('MC','困ったことがあれば、いつでも運営に声をかけてください。')
-  ]).catch(fail);
-};
-$('#local').onclick=async()=>{
-  try{const s=JSON.parse(localStorage.getItem('vcscript.v1'));
-    for(const t of s.tabs)await createTab(t.name,t.rows.map(r=>r.t==='sec'?{t:'sec',text:r.text||''}:{...newLine(''),...r}));
-  }catch(x){fail(x)}
+    {t:'sec',text:'途中参加者の受付（開始後に来た人へ）'},L('入室を確認'),L('参加者リストに追記'),
+    {t:'sec',text:'現在の進行状況の説明'},L('進行状況を見て案内する'),L('ここまでのルールを説明'),
+    {t:'sec',text:'参加の案内'},L('移動用のコマンドを実行'),L('移動できたか確認'),
+    {t:'sec',text:'合流後'},L(),L()
+  ],{notime:true}).catch(fail);
 };
 
-/* 書き出し・取り込み */
-let mode='';
-function modal(m,title,text){mode=m;$('#mtitle').textContent=title;$('#mtext').value=text;$('#mdo').style.display=m==='imp'?'':'none';$('#modal').classList.add('on')}
-$('#exp').onclick=()=>modal('exp','スプレッドシートに貼り付けできる形式（タブ区切り）',
-  curRows().map(r=>r.t==='sec'?'【'+r.text+'】':F.map(f=>String(r[f]||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n'));
-$('#imp').onclick=()=>modal('imp','スプレッドシートからコピーした内容を貼り付け（列順：時間・人・セリフ・役職・Bot・コマンド・送信先TC・作業内容）','');
+/* 書き出し・保存・取り込み */
+function modal(m,title,text){
+  $('#mtitle').textContent=title;$('#mtext').value=text;
+  ['mcopy','mcsv','mpdf','mhint'].forEach(i=>$('#'+i).style.display=m==='exp'?'':'none');
+  $('#mdo').style.display=m==='imp'?'':'none';
+  $('#mhint').textContent='CSVは、Googleスプレッドシートの「ファイル→インポート」で開けます。PDFは、スマホでも見られる資料として保存されます。';
+  $('#modal').classList.add('on');
+}
+$('#exp').onclick=()=>modal('exp','書き出し・保存（コピーして貼り付け／ファイルで保存）',
+  curRows().map(r=>r.t==='sec'?'■ '+r.text:F.map(f=>String(r[f]||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n'));
+$('#imp').onclick=()=>modal('imp','スプレッドシートからコピーした内容を貼り付け（列順：時間・人・セリフ・Bot・コマンド・コマンド送信先TC・作業内容）','');
 $('#mclose').onclick=()=>$('#modal').classList.remove('on');
 $('#mcopy').onclick=async()=>{
   const t=$('#mtext');t.select();
   try{await navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand('copy')}catch(_){}}
   $('#mcopy').textContent='コピーしました';setTimeout(()=>$('#mcopy').textContent='コピー',1200);
 };
+function csv(){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const out=[H.map(q).join(',')];
+  curRows().forEach(r=>out.push(r.t==='sec'?q('■ '+r.text):F.map(f=>q(r[f])).join(',')));
+  return '\ufeff'+out.join('\r\n');
+}
+function saveFile(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#mcsv').onclick=()=>saveFile((tabNow().name||'台本')+'.csv',new Blob([csv()],{type:'text/csv;charset=utf-8'}));
+$('#mpdf').onclick=async()=>{
+  const b=$('#mpdf'),old=b.textContent;
+  if(!window.html2canvas||!window.jspdf){st('PDFの部品が読み込めませんでした。通信状況を確認してください');return}
+  b.textContent='作成中…';
+  const t=tabNow(),rs=curRows(),nt=noTime(t),box=document.createElement('div');
+  try{
+    box.style.cssText='position:fixed;left:-9999px;top:0;width:1000px;background:#fff;color:#222;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;font-size:14px;padding:24px;line-height:1.6';
+    const th=H.map((h,i)=>nt&&i===0?'':`<th style="text-align:left;border-bottom:2px solid #999;padding:6px;font-size:12px;color:#666">${h}</th>`).join('');
+    const tb=rs.map(r=>r.t==='sec'?`<tr data-r><td colspan="7" style="background:#f1efea;font-weight:700;padding:8px 6px">${esc(r.text)}</td></tr>`
+      :`<tr data-r>${F.map((f,i)=>nt&&i===0?'':`<td style="vertical-align:top;border-bottom:1px solid #ddd;padding:6px;white-space:pre-wrap;${f==='who'?`border-left:4px solid ${colOf(r.who)||'transparent'};font-weight:700;`:''}${f==='text'?'min-width:300px;':''}">${esc(r[f])}</td>`).join('')}</tr>`).join('');
+    box.innerHTML=`<h2 style="margin:0 0 12px;font-weight:600">${esc(t.name)}</h2><table style="width:100%;border-collapse:collapse"><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table>`;
+    document.body.appendChild(box);
+    const sc=2,canvas=await html2canvas(box,{scale:sc,backgroundColor:'#fff'}),top=box.getBoundingClientRect().top;
+    const bs=[...box.querySelectorAll('tr[data-r]')].map(tr=>Math.round((tr.getBoundingClientRect().bottom-top)*sc));
+    const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),mw=277,ph=Math.floor(190*canvas.width/mw);
+    let y=0,first=true;
+    while(y<canvas.height-1){
+      let end=Math.min(y+ph,canvas.height);
+      if(end<canvas.height){const c=bs.filter(v=>v>y+40&&v<=end);if(c.length)end=c[c.length-1]}
+      const pc=document.createElement('canvas');pc.width=canvas.width;pc.height=end-y;
+      pc.getContext('2d').drawImage(canvas,0,y,canvas.width,end-y,0,0,canvas.width,end-y);
+      if(!first)doc.addPage();first=false;
+      doc.addImage(pc.toDataURL('image/jpeg',.92),'JPEG',10,10,mw,(end-y)*mw/canvas.width);
+      y=end;
+    }
+    doc.save((t.name||'台本')+'.pdf');
+  }catch(x){st('PDFを作れませんでした：'+(x&&x.message||x))}
+  box.remove();b.textContent=old;
+};
 $('#mdo').onclick=async()=>{
   const lines=$('#mtext').value.split('\n').filter(l=>l.trim());let o=lastOrd();
   $('#modal').classList.remove('on');st('取り込み中…');
   try{for(const l of lines){
-    const c=l.split('\t'),m=l.trim().match(/^【(.*)】$/);o++;
+    const c=l.split('\t'),m=l.trim().match(/^(?:■\s*|【)(.*?)】?$/);o++;
     if(m)await addRow({t:'sec',text:m[1]},o);
-    else{const r=newLine('');r.who='';F.forEach((f,k)=>r[f]=(c[k]||'').trim());await addRow(r,o)}
+    else{const r=newLine('');F.forEach((f,k)=>r[f]=(c[k]||'').trim());await addRow(r,o)}
   }st('')}catch(x){fail(x)}
 };
 
@@ -341,21 +507,21 @@ function openMC(id){
 }
 function mcRender(){
   const rs=curRows(),i=rs.findIndex(x=>x.id===M);
-  if(i<0){const k=nl(0,0)==null?null:nl(-1,1);if(k==null){closeMC();return}M=rs[k].id;return mcRender()}
-  const r=rs[i];let sec='';for(let k=i;k>=0;k--)if(rs[k].t==='sec'){sec=rs[k].text;break}
+  if(i<0){const k=nl(-1,1);if(k==null){closeMC();return}M=rs[k].id;return mcRender()}
+  const r=rs[i],nt=noTime(tabNow());let sec='';for(let k=i;k>=0;k--)if(rs[k].t==='sec'){sec=rs[k].text;break}
   const n=nl(i,1),has=r.bot||r.cmd||r.tc||r.note;
   const total=rs.filter(x=>x.t==='line').length,pos=rs.slice(0,i+1).filter(x=>x.t==='line').length;
-  $('#mc').innerHTML=`<div class="bar"><span class="meta">${pos} / ${total}</span><span style="flex:1"></span><button id="mcx">閉じる</button></div>
+  $('#mc').innerHTML=`<div class="bar"><button id="mcp">← 戻る</button><button id="mcn" class="pri">次へ →</button><span class="meta">${pos} / ${total}</span><span style="flex:1"></span><button id="mcx">閉じる</button></div>
   ${sec?`<div class="band">${esc(sec)}</div>`:''}
-  <div class="meta">${esc([r.time,r.who,r.role].filter(Boolean).join('　'))}</div>
-  <div class="big" style="border-left:8px solid ${colOf(r.who)||'transparent'};padding-left:14px">${esc(r.text)||'（セリフなし）'}</div>
+  <div class="meta">${esc([nt?'':r.time,r.who].filter(Boolean).join('　'))}</div>
+  <div class="big" style="border-left:6px solid ${colOf(r.who)||'transparent'};padding-left:12px">${esc(r.text)||'（セリフなし）'}</div>
   ${has?`<div class="act">${r.bot||r.cmd||r.tc?`🤖 <b>${esc(r.bot)}</b>　<code>${esc(r.cmd)}</code>　→ <b>${esc(r.tc)}</b>${r.cmd?' <button id="mcc">コマンドをコピー</button>':''}`:''}${r.note?`<div>作業：${esc(r.note)}</div>`:''}</div>`:''}
-  ${n!=null?`<div class="next">次：${esc(rs[n].who)}「${esc(rs[n].text)}」${rs[n].cmd?`<br>🤖 ${esc(rs[n].bot)} ${esc(rs[n].cmd)} → ${esc(rs[n].tc)}`:''}</div>`:'<div class="next">最後のセリフです</div>'}
-  <div class="nav"><button id="mcp">← 戻る</button><button id="mcn" class="pri">次へ →</button></div>`;
+  ${n!=null?`<div class="next">次：${esc(rs[n].who)}「${esc(rs[n].text)}」${rs[n].cmd?`<br>🤖 ${esc(rs[n].bot)} ${esc(rs[n].cmd)} → ${esc(rs[n].tc)}`:''}</div>`:'<div class="next">最後のセリフです（次へを押すと最初に戻ります）</div>'}
+  `;
   $('#mcx').onclick=closeMC;$('#mcp').onclick=()=>step(-1);$('#mcn').onclick=()=>step(1);
   const c=$('#mcc');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(r.cmd);c.textContent='コピーしました'}catch(e){c.textContent='コピー不可'}};
 }
-function step(d){const rs=curRows(),k=nl(rs.findIndex(x=>x.id===M),d);if(k!=null){M=rs[k].id;mcRender()}}
+function step(d){const rs=curRows();let k=nl(rs.findIndex(x=>x.id===M),d);if(k==null)k=d>0?nl(-1,1):nl(rs.length,-1);if(k!=null){M=rs[k].id;mcRender()}}
 function closeMC(){$('#mc').classList.remove('on');M=null}
 document.addEventListener('keydown',e=>{
   if(M==null)return;
@@ -365,22 +531,53 @@ document.addEventListener('keydown',e=>{
 });
 $('#mcb').onclick=()=>{const l=curRows();if(l.length)openMC(l[0].id)};
 
+/* 共有DBに接続できないときの、端末内だけの簡易データベース */
+function makeLocalDb(){
+  const KEY='vcscript.local.v2',subs=[];let data={};
+  try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+  const notify=()=>subs.slice().forEach(f=>f());
+  const col=c=>data[c]||(data[c]={});
+  const snap=(c,id)=>{const d=(data[c]||{})[id];return{id,exists:d!==undefined,data:()=>d===undefined?undefined:clone(d)}};
+  const sub=f=>{subs.push(f);setTimeout(f,0);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}};
+  const docRef=(c,id)=>({
+    set:async v=>{col(c)[id]=clone(v);persist();notify()},
+    update:async v=>{if(col(c)[id]===undefined)throw {code:'not-found'};Object.assign(col(c)[id],clone(v));persist();notify()},
+    delete:async()=>{delete col(c)[id];persist();notify()},
+    onSnapshot:cb=>sub(()=>cb(snap(c,id)))
+  });
+  return{
+    collection:c=>({doc:id=>docRef(c,id),onSnapshot:cb=>sub(()=>cb({docs:Object.keys(data[c]||{}).map(id=>snap(c,id))}))}),
+    doc:p=>{const a=p.split('/');return docRef(a[0],a[1])}
+  };
+}
+
 /* 起動 */
 (async()=>{
   const to=setTimeout(()=>st('共有データにまだ接続できません。通信状況を確認してください'),10000);
   const use=n=>window.claude?window.claude.use(n):Promise.resolve(null);
   try{db=await use('db')}catch(e){db=null}
-  if(!db&&window.firebase&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.projectId){try{firebase.initializeApp(window.FIREBASE_CONFIG);db=firebase.firestore()}catch(e){db=null}}
   let user=null;try{user=await use('user')}catch(e){}
-  if(!db){clearTimeout(to);$('#role').textContent='共有不可';st('共有データベースに接続できません。ファイル上部のFIREBASE_CONFIGが設定されているか確認してください');$('#app').style.display='none';return}
+  if(!db&&window.firebase&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.projectId){try{firebase.initializeApp(window.FIREBASE_CONFIG);db=firebase.firestore()}catch(e){db=null}}
+  let local=false;
+  if(!db){db=makeLocalDb();local=true;st('お試しモード：共有データベースに接続できないため、変更はこのブラウザにだけ保存されます（他の人には共有されません）。')}
   try{const c=user&&await user.can('data.write');if(c===false)canW=false}catch(e){}
   document.body.classList.toggle('ro',!canW);
-  $('#role').textContent=canW?'編集できます':'閲覧のみ';
-  try{if(localStorage.getItem('vcscript.v1'))$('#local').style.display=''}catch(e){}
-  db.doc('meta/lists').onSnapshot(s=>{lists={roles:[],bots:[],tcs:[],cmds:[],...JSON.parse(JSON.stringify(s.exists?s.data():{}))};renderLists();if(ready)renderRows()},()=>{});
-  db.doc('meta/colors').onSnapshot(s=>{cols=s.exists?(s.data()||{}):{};renderPeople();if(ready)renderRows()},()=>{});
-  tabC().onSnapshot(s=>{clearTimeout(to);ready=true;
-    tabs=s.docs.map(d=>({id:d.id,...d.data()})).sort(byOrd);render()},e=>st('読み込みエラー（'+e.code+'）'));
+  $('#role').textContent=local?'お試しモード（共有なし）':canW?'編集できます':'閲覧のみ';
+  tabC().onSnapshot(s=>{clearTimeout(to);ready=true;tabs=s.docs.map(d=>({id:d.id,...d.data()})).sort(byOrd);render()},e=>st('読み込みエラー（'+e.code+'）'));
   rowC().onSnapshot(s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));if(ready)renderRows()},e=>st('読み込みエラー（'+e.code+'）'));
+  db.doc('meta/lists').onSnapshot(s=>{lists={bots:[],tcs:[],snips:[],pord:[],...JSON.parse(JSON.stringify(s.exists?s.data():{}))};renderLists();renderPeople();if(ready)render()},()=>{});
+  db.doc('meta/colors').onSnapshot(s=>{cols=s.exists?JSON.parse(JSON.stringify(s.data()||{})):{};renderPeople();if(ready)render()},()=>{});
+  if(local)setTimeout(async()=>{
+    if(tabs.length)return;
+    try{
+      await db.doc('meta/colors').set({'男性MC':'#8aa0c8','女性MC':'#c79aa8','運営':'#b9a58c','受付':'#9bb59a'});
+      const a=await createTab('台本',[{t:'sec',text:'事前ミーティング'},{...newLine('男性MC'),time:'19:00'},{...newLine('運営'),time:'19:03'},{t:'sec',text:'握手会'},{...newLine('女性MC'),time:'19:05',bot:'握手会Bot',cmd:'/start 1',tc:'#運営-コマンド',note:'パネル起動'}],{color:'#8aa0c8'});
+      const b=await createTab('途中参加受付',[{t:'sec',text:'途中参加者の受付'},{...newLine('受付'),note:'入室を確認'},{...newLine('受付')}],{notime:true,color:'#9bb59a'});
+      await db.doc('meta/lists').set({pord:['男性MC','女性MC','運営','受付'],bots:['握手会Bot'],tcs:['#運営-コマンド'],snips:[{id:'s1',tab:a,who:'男性MC',text:'それでは次のパートに移ります。'},{id:'s2',tab:b,who:'受付',text:'ご参加ありがとうございます。いまの進行状況をご案内しますね。'}]});
+      cur=a;render();
+    }catch(e){}
+  },500);
 })();
 </script></body></html>
